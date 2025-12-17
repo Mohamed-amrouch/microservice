@@ -1,0 +1,48 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4">📊 Event Statistics</h2>
+
+  <div *ngIf="!stats" class="alert alert-info">
+    Loading statistics...
+  </div>
+
+  <div *ngIf="stats" class="row">
+
+    <div class="col-md-3">
+      <div class="card text-white bg-primary mb-3">
+        <div class="card-body text-center">
+          <h5>Total</h5>
+          <h2>{{ stats.total }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-white bg-success mb-3">
+        <div class="card-body text-center">
+          <h5>Registered</h5>
+          <h2>{{ stats.registered }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-white bg-warning mb-3">
+        <div class="card-body text-center">
+          <h5>Confirmed</h5>
+          <h2>{{ stats.confirmed }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-white bg-danger mb-3">
+        <div class="card-body text-center">
+          <h5>Cancelled</h5>
+          <h2>{{ stats.cancelled }}</h2>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

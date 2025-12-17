@@ -1,0 +1,56 @@
+<div class="card p-3 mb-4">
+  <h5>🔍 Search Events</h5>
+
+  <div class="row">
+    <div class="col-md-4">
+      <input type="text" class="form-control"
+             placeholder="Keyword"
+             [(ngModel)]="search.keyword">
+    </div>
+
+    <div class="col-md-4">
+      <input type="text" class="form-control"
+             placeholder="Location"
+             [(ngModel)]="search.location">
+    </div>
+
+    <div class="col-md-3">
+      <input type="date" class="form-control"
+             [(ngModel)]="search.date">
+    </div>
+
+    <div class="col-md-1">
+      <button class="btn btn-primary w-100"
+              (click)="searchEvents()">Go</button>
+    </div>
+  </div>
+</div>
+
+<div class="container mt-3">
+  <h2>Upcoming Events</h2>
+  <div *ngIf="events.length === 0">No events found.</div>
+
+  <div class="row">
+    <div class="col-md-4 mb-3" *ngFor="let event of events">
+      <div class="card h-100" (click)="onEventClick(event)" style="cursor:pointer">
+        <div class="card-body">
+          <h5 class="card-title">{{ event.title }}</h5>
+          <p class="card-text">{{ event.description }}</p>
+          <p><strong>📍Location:</strong> {{ event.location }}</p>
+          <p>
+            <strong>📅Start:</strong> {{ event.startDate | date:'short' }}<br>
+            <strong>End:</strong> {{ event.endDate | date:'short' }}
+          </p>
+          <p><strong>Organizer:</strong> {{ event.organizer }}</p>
+        </div>
+      </div>
+      <div *ngFor="let file of event.files">
+  <a [href]="file" target="_blank">{{ file.split('/').pop() }}</a>
+</div>
+
+    </div>
+  </div>
+</div>
+
+ 
+        

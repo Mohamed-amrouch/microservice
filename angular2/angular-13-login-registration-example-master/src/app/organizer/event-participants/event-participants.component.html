@@ -1,0 +1,29 @@
+<table class="table table-bordered mt-3" *ngIf="participants.length > 0">
+  <thead class="table-dark">
+    <tr>
+      <th>Id</th>
+      <th>Email</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let p of participants">
+      <td>{{ p.userId }}</td>
+      <td>{{ p.email }}</td>
+      <td>
+        <span class="badge bg-success" *ngIf="p.status === 'REGISTERED'">
+          REGISTERED
+        </span>
+        <span class="badge bg-danger" *ngIf="p.status === 'CANCELLED'">
+          CANCELLED
+        </span>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="participants.length === 0" class="alert alert-info">
+  Aucun participant inscrit.
+</div>
+

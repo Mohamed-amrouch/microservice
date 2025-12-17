@@ -1,0 +1,47 @@
+<div id="app">
+  <nav class="navbar navbar-expand navbar-dark bg-dark">
+    <a routerLink="/" class="navbar-brand">Event management</a>
+
+    <ul class="navbar-nav mr-auto" routerLinkActive="active">
+      <li class="nav-item">
+        <a routerLink="/" class="nav-link">Home</a>
+      </li>
+
+      <!-- Organizer menu -->
+      <li class="nav-item" *ngIf="isLoggedIn && role === 'organizer'">
+        <a routerLink="/organizer" class="nav-link">Organizer Dashboard</a>
+      </li>
+
+      <!-- Participant menu -->
+      <li class="nav-item" *ngIf="isLoggedIn && role === 'participant'">
+        <a routerLink="/participant/my-events" class="nav-link">My Events</a>
+      </li>
+    </ul>
+
+    <!-- Not logged in -->
+    <ul class="navbar-nav ml-auto" *ngIf="!isLoggedIn">
+      <li class="nav-item">
+        <a routerLink="/register" class="nav-link">Sign Up</a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/login" class="nav-link">Login</a>
+      </li>
+    </ul>
+
+    <!-- Logged in -->
+    <ul class="navbar-nav ml-auto" *ngIf="isLoggedIn">
+      <li class="nav-item">
+        <span class="nav-link text-white">
+          {{ username }} ({{ role }})
+        </span>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" style="cursor:pointer" (click)="logout()">Logout</a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="container mt-3">
+    <router-outlet></router-outlet>
+  </div>
+</div>

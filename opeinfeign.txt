@@ -1,0 +1,19 @@
+REGISTRATION SERVICE – Client Feign vers User Service
+
+Registration Service
+➜ stocke userId, eventId, status
+
+User Service
+➜ fournit id, username, email
+
+Organizer Dashboard
+➜ veut voir :
+Nom + Email + Status
+
+*****************************************************************
+
+
+registration ** event
+
+
+

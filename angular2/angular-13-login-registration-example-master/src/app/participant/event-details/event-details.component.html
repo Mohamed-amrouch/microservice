@@ -1,0 +1,33 @@
+<div class="container mt-4">
+
+  <h2>📌 Event Details</h2>
+
+  <p><strong>Event ID:</strong> {{ eventId }}</p>
+
+  
+
+  <div *ngIf="user; else loginMsg">
+
+    <button
+      *ngIf="!isRegistered"
+      class="btn btn-success"
+      (click)="register()">
+      Register
+    </button>
+
+    <button
+      *ngIf="isRegistered"
+      class="btn btn-danger"
+      (click)="unregister()">
+      Unregister
+    </button>
+
+  </div>
+
+  <ng-template #loginMsg>
+    <div class="alert alert-warning">
+      Please login to register for this event.
+    </div>
+  </ng-template>
+
+</div>

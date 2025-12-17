@@ -1,0 +1,32 @@
+<form (ngSubmit)="onSubmit()" enctype="multipart/form-data">
+
+  <input type="text" class="form-control mb-2"
+         placeholder="Title"
+         [(ngModel)]="event.title"
+         name="title" required>
+
+  <textarea class="form-control mb-2"
+            placeholder="Description"
+            [(ngModel)]="event.description"
+            name="description" required></textarea>
+
+  <input type="text" class="form-control mb-2"
+         placeholder="Location"
+         [(ngModel)]="event.location"
+         name="location" required>
+
+  <input type="datetime-local" class="form-control mb-2"
+         [(ngModel)]="event.startDate"
+         name="startDate" required>
+
+  <input type="datetime-local" class="form-control mb-2"
+         [(ngModel)]="event.endDate"
+         name="endDate" required>
+
+  <!-- FILES -->
+  <input type="file" class="form-control mb-3"
+         multiple
+         (change)="onFileSelected($event)">
+
+  <button class="btn btn-success">Create Event</button>
+</form>

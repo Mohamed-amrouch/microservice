@@ -1,0 +1,27 @@
+<div class="container mt-3">
+  <h2>My Registered Events</h2>
+  <div *ngIf="registrations.length === 0">
+    You have not registered for any events yet.
+  </div>
+
+  <div *ngFor="let reg of registrations" class="card mb-2">
+    <div class="card-body">
+      <h5 class="card-title">{{ reg.eventTitle }}</h5>
+      <p class="card-text">{{ reg.eventDescription }}</p>
+      <p><strong>Start:</strong> {{ reg.startDate | date:'short' }}</p>
+      <p><strong>End:</strong> {{ reg.endDate | date:'short' }}</p>
+
+      <button *ngIf="reg.status === 'REGISTERED'" 
+              class="btn btn-danger" 
+              (click)="unregister(reg.eventId)">
+        Unregister
+      </button>
+
+      <button *ngIf="reg.status === 'CANCELLED'" 
+              class="btn btn-success" 
+              (click)="reactivate(reg.eventId)">
+        Reactivate Registration
+      </button>
+    </div>
+  </div>
+</div>
